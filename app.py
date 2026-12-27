@@ -22,271 +22,72 @@ st.markdown("""
 
     :root {
         --ink: #26334A;
-        --muted: #718096;
-        --line: #E8EDF3;
+        --muted: #687891;
+        --line: #E5EAF2;
         --paper: #FFFFFF;
-        --page: #F8FAFD;
+        --page: #F6F8FE;
         --blue: #3978E8;
         --teal: #16A6A1;
         --purple: #8967D8;
         --orange: #E99A42;
+        --pink: #E56B9A;
     }
-
-    html, body, [class*="css"] {
-        font-family: 'Inter', sans-serif;
-        color: var(--ink);
-    }
-    .stApp { background: var(--page); }
-    [data-testid="stHeader"] { background: rgba(248,250,253,.96); }
-
-    /* Light, colorful navigation */
-    [data-testid="stSidebar"] {
-        background: #FFFFFF;
-        border-right: 1px solid var(--line);
-    }
+    html, body, [class*="css"] { font-family: 'Inter', sans-serif; color: var(--ink); }
+    .stApp { background: linear-gradient(135deg, #F5F8FF 0%, #F9F7FF 48%, #F3FBFA 100%); }
+    [data-testid="stHeader"] { background: rgba(246,248,254,.94); }
+    [data-testid="stSidebar"] { background: linear-gradient(180deg, #EEF4FF 0%, #F7F2FF 55%, #EEFAF8 100%); border-right: 1px solid #DDE6F2; }
     [data-testid="stSidebar"] * { color: #34445D; }
-    [data-testid="stSidebar"] .brand {
-        padding: 12px 5px 22px;
-        border-bottom: 1px solid var(--line);
-        margin-bottom: 20px;
-    }
-    .brand-title {
-        color: #26334A;
-        font-size: 21px;
-        font-weight: 800;
-        letter-spacing: .4px;
-    }
-    .brand-sub {
-        color: #8794A8 !important;
-        font-size: 10px;
-        letter-spacing: 1px;
-        margin-top: 4px;
-    }
-    [data-testid="stSidebar"] [data-testid="stRadio"] label {
-        border-radius: 8px;
-        padding: 9px 10px;
-        font-size: 13px;
-    }
-    [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
-        background: #F0F6FF;
-        color: #2867C7;
-    }
+    [data-testid="stSidebar"] .brand { padding: 13px 8px 22px; border-bottom: 1px solid #DDE6F2; margin-bottom: 20px; }
+    .brand-title { color: #26334A; font-size: 22px; font-weight: 800; letter-spacing: .4px; }
+    .brand-sub { color: #718096 !important; font-size: 10px; letter-spacing: 1px; margin-top: 4px; }
+    [data-testid="stSidebar"] [data-testid="stRadio"] label { border-radius: 9px; padding: 9px 10px; font-size: 13px; }
+    [data-testid="stSidebar"] [data-testid="stRadio"] label:hover { background: #DDEBFF; color: #245FC2 !important; }
+    [data-testid="stSidebar"] [data-testid="stRadio"] label p { color: #34445D !important; }
 
-    .eyebrow {
-        color: #7A8AA1;
-        text-transform: uppercase;
-        letter-spacing: 1.2px;
-        font-size: 10px;
-        font-weight: 700;
-        margin-bottom: 8px;
-    }
-    .page-title {
-        color: #26334A;
-        font-size: 29px;
-        font-weight: 800;
-        letter-spacing: -.7px;
-        line-height: 1.2;
-        margin-bottom: 7px;
-    }
-    .page-subtitle {
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.6;
-        margin-bottom: 24px;
-    }
-    .section-heading {
-        color: #34445D;
-        font-size: 16px;
-        font-weight: 700;
-        margin: 4px 0 5px;
-    }
-    .section-note {
-        color: #8290A4;
-        font-size: 12px;
-        margin-bottom: 15px;
-    }
+    .eyebrow { color: #647B9B; text-transform: uppercase; letter-spacing: 1.25px; font-size: 10px; font-weight: 800; margin-bottom: 8px; }
+    .page-title { color: #253653; font-size: 30px; font-weight: 800; letter-spacing: -.7px; line-height: 1.2; margin-bottom: 7px; }
+    .page-subtitle { color: var(--muted); font-size: 13px; line-height: 1.6; margin-bottom: 24px; }
+    .section-heading { color: #30415F; font-size: 16px; font-weight: 800; margin: 4px 0 5px; padding-left: 10px; border-left: 4px solid var(--blue); }
+    .section-note { color: #718096; font-size: 12px; margin: 7px 0 15px 10px; }
 
-    .metric-card, .panel, .risk-box {
-        background: var(--paper);
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        box-shadow: 0 2px 8px rgba(39, 58, 88, .035);
-    }
-    .metric-card {
-        padding: 17px 18px;
-        min-height: 110px;
-        border-top: 3px solid var(--accent, #3978E8);
-    }
-    .metric-label {
-        color: #7B899D;
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: .6px;
-        margin-bottom: 10px;
-    }
-    .metric-value {
-        color: #26334A;
-        font-size: 26px;
-        font-weight: 800;
-        line-height: 1.1;
-    }
-    .metric-help {
-        color: #96A1B1;
-        font-size: 10px;
-        margin-top: 8px;
-    }
+    .metric-card, .panel, .risk-box { background: var(--paper); border: 1px solid var(--line); border-radius: 13px; box-shadow: 0 3px 12px rgba(39,58,88,.045); }
+    .metric-card { padding: 17px 18px; min-height: 112px; border-top: 4px solid var(--accent, var(--blue)); background: linear-gradient(180deg, var(--tint, #FFFFFF) 0%, #FFFFFF 70%); }
+    .metric-label { color: #718096; font-size: 10px; font-weight: 800; letter-spacing: .6px; margin-bottom: 10px; }
+    .metric-value { color: #26334A; font-size: 27px; font-weight: 800; line-height: 1.1; }
+    .metric-help { color: #8794A8; font-size: 10px; margin-top: 8px; }
     .panel { padding: 20px 21px; }
-    .risk-box {
-        padding: 24px 18px;
-        text-align: center;
-        border-top: 3px solid var(--teal);
-    }
-    .risk-number {
-        color: #26334A;
-        font-size: 46px;
-        font-weight: 800;
-        line-height: 1.2;
-        letter-spacing: -1.5px;
-    }
-    .risk-caption {
-        color: var(--muted);
-        font-size: 12px;
-        margin-top: 5px;
-    }
-    .pill {
-        display: inline-block;
-        padding: 5px 11px;
-        border-radius: 20px;
-        font-size: 10px;
-        font-weight: 700;
-        letter-spacing: .4px;
-        margin-top: 12px;
-    }
-    .pill-high { background: #FDECEC; color: #C44545; }
-    .pill-medium { background: #FFF4DF; color: #B7791F; }
-    .pill-low { background: #E5F7F1; color: #218765; }
+    .risk-box { padding: 24px 18px; text-align: center; border-top: 4px solid var(--teal); background: linear-gradient(145deg, #F0FBF9, #FFFFFF 65%); }
+    .risk-number { color: #26334A; font-size: 46px; font-weight: 800; line-height: 1.2; letter-spacing: -1.5px; }
+    .risk-caption { color: var(--muted); font-size: 12px; margin-top: 5px; }
+    .pill { display: inline-block; padding: 6px 12px; border-radius: 20px; font-size: 10px; font-weight: 800; letter-spacing: .4px; margin-top: 12px; }
+    .pill-high { background: #FDE8EC; color: #B83250; }
+    .pill-medium { background: #FFF1D9; color: #A96508; }
+    .pill-low { background: #DDF7EC; color: #16764F; }
 
-    div.stButton > button, div.stFormSubmitButton > button,
-    div[data-testid="stDownloadButton"] > button {
-        border-radius: 8px;
-        font-weight: 600;
-        min-height: 41px;
-        font-size: 13px;
-    }
-    div.stButton > button[kind="primary"],
-    div.stFormSubmitButton > button[kind="primary"],
-    div[data-testid="stDownloadButton"] > button[kind="primary"] {
-        background: var(--blue);
-        border: 1px solid var(--blue);
-        color: #FFFFFF;
-    }
-    div.stButton > button[kind="primary"]:hover,
-    div.stFormSubmitButton > button[kind="primary"]:hover {
-        background: #2867D1;
-        border-color: #2867D1;
-    }
-    div[data-testid="stForm"] {
-        background: #FFFFFF;
-        border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 21px 22px;
-    }
-    [data-testid="stMetric"] {
-        background: #FFFFFF;
-        border: 1px solid var(--line);
-        border-radius: 10px;
-        padding: 14px;
-    }
-    [data-testid="stDataFrame"] {
-        border: 1px solid var(--line);
-        border-radius: 9px;
-        overflow: hidden;
-    }
-    .stProgress > div > div > div > div { background: var(--teal); }
-    div[data-baseweb="select"] > div,
-    div[data-baseweb="input"] > div {
-        border-color: #DCE4EE;
-        border-radius: 8px;
-    }
-    /* Explicitly set readable colors for Streamlit widgets.
-       This prevents a dark Streamlit theme from making labels pale
-       and select boxes nearly black. */
-    [data-testid="stWidgetLabel"],
-    [data-testid="stWidgetLabel"] p,
-    [data-testid="stWidgetLabel"] label,
-    .stSelectbox label,
-    .stSlider label,
-    .stNumberInput label,
-    .stTextInput label,
-    .stFileUploader label,
-    [data-testid="stMarkdownContainer"] p {
-        color: #34445D !important;
-    }
-    [data-testid="stWidgetLabel"] p {
-        font-size: 13px !important;
-        font-weight: 600 !important;
-    }
-    div[data-baseweb="select"] > div {
-        background-color: #FFFFFF !important;
-        border: 1px solid #D6DFEA !important;
-        border-radius: 8px !important;
-        min-height: 42px !important;
-        box-shadow: none !important;
-    }
-    div[data-baseweb="select"] span,
-    div[data-baseweb="select"] input,
-    div[data-baseweb="select"] svg {
-        color: #26334A !important;
-        fill: #64748B !important;
-        -webkit-text-fill-color: #26334A !important;
-    }
-    div[data-baseweb="input"] > div,
-    div[data-baseweb="textarea"] > div {
-        background-color: #FFFFFF !important;
-        border: 1px solid #D6DFEA !important;
-        border-radius: 8px !important;
-        box-shadow: none !important;
-    }
-    div[data-baseweb="input"] input,
-    div[data-baseweb="textarea"] textarea {
-        color: #26334A !important;
-        background-color: #FFFFFF !important;
-        -webkit-text-fill-color: #26334A !important;
-    }
-    [data-baseweb="popover"] [role="listbox"],
-    [data-baseweb="popover"] ul {
-        background: #FFFFFF !important;
-    }
-    [data-baseweb="popover"] [role="option"] {
-        color: #26334A !important;
-        background: #FFFFFF !important;
-    }
-    [data-baseweb="popover"] [role="option"]:hover {
-        background: #EEF5FF !important;
-    }
-    [data-testid="stSlider"] [data-testid="stTickBar"] {
-        color: #64748B !important;
-    }
-    [data-testid="stSlider"] [data-testid="stMarkdownContainer"] p {
-        color: #34445D !important;
-    }
-    [data-testid="stSidebar"] [data-testid="stRadio"] label {
-        color: #34445D !important;
-    }
-    [data-testid="stSidebar"] [data-testid="stRadio"] label p {
-        color: #34445D !important;
-    }
-    input, textarea, select, button {
-        accent-color: #3978E8;
-    }
-    .footer {
-        color: #9AA5B4;
-        font-size: 10px;
-        text-align: center;
-        padding: 26px 0 12px;
-        border-top: 1px solid var(--line);
-        margin-top: 28px;
-    }
+    div.stButton > button, div.stFormSubmitButton > button, div[data-testid="stDownloadButton"] > button { border-radius: 9px; font-weight: 700; min-height: 42px; font-size: 13px; }
+    div.stButton > button[kind="primary"], div.stFormSubmitButton > button[kind="primary"], div[data-testid="stDownloadButton"] > button[kind="primary"] { background: linear-gradient(90deg, #3978E8, #725BD2); border: 0; color: #FFFFFF; }
+    div.stButton > button[kind="primary"]:hover, div.stFormSubmitButton > button[kind="primary"]:hover { background: linear-gradient(90deg, #2867D1, #6049C2); border: 0; }
+    div[data-testid="stForm"] { background: #FFFFFF; border: 1px solid var(--line); border-radius: 14px; padding: 22px; box-shadow: 0 4px 16px rgba(39,58,88,.04); }
+    [data-testid="stMetric"] { background: #FFFFFF; border: 1px solid var(--line); border-radius: 11px; padding: 14px; }
+    [data-testid="stDataFrame"] { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .stProgress > div > div > div > div { background: linear-gradient(90deg, #16A6A1, #3978E8); }
+
+    /* High-contrast widget labels and controls: readable in either Streamlit theme. */
+    [data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] p, [data-testid="stWidgetLabel"] label,
+    .stSelectbox label, .stSlider label, .stNumberInput label, .stTextInput label, .stFileUploader label,
+    [data-testid="stMarkdownContainer"] p { color: #34445D !important; }
+    [data-testid="stWidgetLabel"] p { font-size: 13px !important; font-weight: 600 !important; }
+    div[data-baseweb="select"] > div { background: #FFFFFF !important; border: 1px solid #D6DFEA !important; border-radius: 8px !important; min-height: 42px !important; box-shadow: none !important; }
+    div[data-baseweb="select"] span, div[data-baseweb="select"] input { color: #26334A !important; -webkit-text-fill-color: #26334A !important; }
+    div[data-baseweb="select"] svg { fill: #64748B !important; }
+    div[data-baseweb="input"] > div, div[data-baseweb="textarea"] > div { background: #FFFFFF !important; border: 1px solid #D6DFEA !important; border-radius: 8px !important; box-shadow: none !important; }
+    div[data-baseweb="input"] input, div[data-baseweb="textarea"] textarea { color: #26334A !important; background: #FFFFFF !important; -webkit-text-fill-color: #26334A !important; }
+    [data-baseweb="popover"] [role="listbox"], [data-baseweb="popover"] ul { background: #FFFFFF !important; }
+    [data-baseweb="popover"] [role="option"] { color: #26334A !important; background: #FFFFFF !important; }
+    [data-baseweb="popover"] [role="option"]:hover { background: #EAF2FF !important; }
+    [data-testid="stSlider"] [data-testid="stTickBar"], [data-testid="stSlider"] [data-testid="stMarkdownContainer"] p { color: #52647E !important; }
+    input, textarea, select, button { accent-color: #3978E8; }
+    .footer { color: #8794A8; font-size: 10px; text-align: center; padding: 26px 0 12px; border-top: 1px solid var(--line); margin-top: 28px; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -327,9 +128,10 @@ def page_header(eyebrow, title, subtitle):
     )
 
 def metric_card(label, value, help_text):
-    accent = {'PREDICTIONS THIS SESSION': '#3978E8', 'HIGH-RISK RECORDS': '#E99A42', 'AVERAGE RISK SCORE': '#8967D8', 'CHURN CLASSIFICATIONS': '#16A6A1', 'CUSTOMERS SCORED': '#3978E8', 'HIGH-RISK CUSTOMERS': '#E99A42', 'TOTAL SCORED': '#3978E8', 'AVERAGE PROBABILITY': '#8967D8', 'HIGH-RISK SHARE': '#E99A42'}.get(label, '#16A6A1')
+    accents = {'PREDICTIONS THIS SESSION': ('#3978E8', '#F0F5FF'), 'HIGH-RISK RECORDS': ('#E99A42', '#FFF7EA'), 'AVERAGE RISK SCORE': ('#8967D8', '#F5F0FF'), 'CHURN CLASSIFICATIONS': ('#16A6A1', '#ECFAF8'), 'CUSTOMERS SCORED': ('#3978E8', '#F0F5FF'), 'HIGH-RISK CUSTOMERS': ('#E99A42', '#FFF7EA'), 'TOTAL SCORED': ('#3978E8', '#F0F5FF'), 'AVERAGE PROBABILITY': ('#8967D8', '#F5F0FF'), 'HIGH-RISK SHARE': ('#E99A42', '#FFF7EA')}
+    accent, tint = accents.get(label, ('#16A6A1', '#ECFAF8'))
     st.markdown(
-        f'<div class="metric-card" style="--accent:{accent}">'
+        f'<div class="metric-card" style="--accent:{accent};--tint:{tint}">'
         f'<div class="metric-label">{label}</div>'
         f'<div class="metric-value">{value}</div>'
         f'<div class="metric-help">{help_text}</div>'
