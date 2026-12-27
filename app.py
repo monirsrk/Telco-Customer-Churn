@@ -18,169 +18,208 @@ st.set_page_config(
 # =========================================================
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+        --navy: #14213D;
+        --navy-2: #1E3153;
+        --blue: #2563EB;
+        --blue-soft: #EFF6FF;
+        --text: #172033;
+        --muted: #64748B;
+        --border: #E2E8F0;
+        --surface: #FFFFFF;
+        --canvas: #F7F9FC;
+    }
 
     html, body, [class*="css"] {
-        font-family: 'DM Sans', sans-serif;
+        font-family: 'Inter', sans-serif;
+        color: var(--text);
     }
     .stApp {
-        background: #f5f7fb;
+        background: var(--canvas);
+    }
+    [data-testid="stHeader"] {
+        background: rgba(247, 249, 252, .96);
     }
     [data-testid="stSidebar"] {
-        background: #101b33;
-        border-right: 1px solid #263653;
+        background: var(--navy);
+        border-right: 1px solid #263956;
     }
     [data-testid="stSidebar"] * {
-        color: #e8eef9 !important;
+        color: #E8EEF8;
     }
-    [data-testid="stSidebar"] [data-testid="stRadio"] label {
-        padding: 9px 10px;
-        border-radius: 9px;
-    }
-    .brand {
-        padding: 10px 4px 22px 4px;
-        border-bottom: 1px solid #2b3a56;
+    [data-testid="stSidebar"] .brand {
+        padding: 12px 5px 24px;
+        border-bottom: 1px solid #34445F;
         margin-bottom: 22px;
     }
     .brand-title {
-        font-family: 'Manrope', sans-serif;
-        font-size: 22px;
+        font-size: 21px;
         font-weight: 800;
-        letter-spacing: .4px;
-        color: white;
+        letter-spacing: .7px;
+        color: #FFFFFF;
     }
     .brand-sub {
-        color: #aab8d0;
-        font-size: 12px;
-        margin-top: 3px;
+        color: #AAB8CC !important;
+        font-size: 10px;
+        letter-spacing: 1.15px;
+        margin-top: 5px;
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] label {
+        border-radius: 8px;
+        padding: 9px 10px;
+        font-size: 13px;
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+        background: #263956;
     }
     .eyebrow {
-        color: #536987;
+        color: #64748B;
         text-transform: uppercase;
-        letter-spacing: 1.6px;
-        font-size: 11px;
+        letter-spacing: 1.35px;
+        font-size: 10px;
         font-weight: 700;
-        margin-bottom: 7px;
+        margin-bottom: 8px;
     }
     .page-title {
-        font-family: 'Manrope', sans-serif;
-        color: #14213d;
-        font-size: 32px;
+        color: var(--navy);
+        font-size: 29px;
         font-weight: 800;
+        letter-spacing: -.8px;
         line-height: 1.2;
-        margin-bottom: 5px;
+        margin-bottom: 7px;
     }
     .page-subtitle {
-        color: #66758c;
-        font-size: 14px;
-        margin-bottom: 24px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+        margin-bottom: 25px;
     }
     .section-heading {
-        font-family: 'Manrope', sans-serif;
-        color: #182844;
-        font-size: 18px;
-        font-weight: 800;
-        margin: 4px 0 3px 0;
+        color: var(--navy);
+        font-size: 16px;
+        font-weight: 700;
+        margin: 4px 0 5px;
     }
     .section-note {
-        color: #78869a;
+        color: #718096;
         font-size: 12px;
-        margin-bottom: 14px;
+        margin-bottom: 15px;
+    }
+    .metric-card, .panel, .risk-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, .035);
     }
     .metric-card {
-        background: #ffffff;
-        border: 1px solid #e5eaf2;
-        border-radius: 15px;
-        padding: 17px 19px;
-        min-height: 116px;
-        box-shadow: 0 3px 12px rgba(25, 45, 80, .035);
+        padding: 17px 18px;
+        min-height: 112px;
+        border-top: 3px solid #CBD5E1;
     }
     .metric-label {
-        color: #75839a;
-        font-size: 12px;
-        font-weight: 600;
-        margin-bottom: 9px;
+        color: #64748B;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .65px;
+        margin-bottom: 10px;
     }
     .metric-value {
-        color: #172641;
-        font-family: 'Manrope', sans-serif;
-        font-size: 27px;
+        color: var(--navy);
+        font-size: 26px;
         font-weight: 800;
         line-height: 1.1;
     }
     .metric-help {
-        color: #8491a4;
-        font-size: 11px;
-        margin-top: 7px;
+        color: #8491A4;
+        font-size: 10px;
+        margin-top: 8px;
     }
     .panel {
-        background: #ffffff;
-        border: 1px solid #e5eaf2;
-        border-radius: 15px;
-        padding: 20px 22px;
-        box-shadow: 0 3px 12px rgba(25, 45, 80, .035);
+        padding: 20px 21px;
     }
     .risk-box {
-        background: #ffffff;
-        border: 1px solid #e5eaf2;
-        border-radius: 16px;
-        padding: 23px;
+        padding: 24px 18px;
         text-align: center;
-        box-shadow: 0 3px 12px rgba(25, 45, 80, .035);
+        border-top: 3px solid var(--blue);
     }
     .risk-number {
-        font-family: 'Manrope', sans-serif;
-        font-size: 48px;
+        color: var(--navy);
+        font-size: 46px;
         font-weight: 800;
-        color: #172641;
-        line-height: 1.15;
+        line-height: 1.2;
+        letter-spacing: -1.5px;
     }
     .risk-caption {
-        color: #75839a;
+        color: var(--muted);
         font-size: 12px;
         margin-top: 5px;
     }
     .pill {
         display: inline-block;
-        padding: 6px 12px;
-        border-radius: 30px;
-        font-size: 12px;
+        padding: 5px 11px;
+        border-radius: 5px;
+        font-size: 10px;
         font-weight: 700;
-        margin-top: 10px;
+        letter-spacing: .55px;
+        margin-top: 12px;
     }
-    .pill-high { background: #fff0f0; color: #c43d48; }
-    .pill-medium { background: #fff6e6; color: #a96a00; }
-    .pill-low { background: #eaf8f0; color: #238451; }
-    div.stButton > button, div.stFormSubmitButton > button {
-        border-radius: 9px;
-        font-weight: 700;
-        min-height: 43px;
+    .pill-high { background: #FEF2F2; color: #B42318; }
+    .pill-medium { background: #FFFAEB; color: #B54708; }
+    .pill-low { background: #ECFDF3; color: #027A48; }
+
+    div.stButton > button, div.stFormSubmitButton > button,
+    div[data-testid="stDownloadButton"] > button {
+        border-radius: 7px;
+        font-weight: 600;
+        min-height: 41px;
+        font-size: 13px;
     }
+    div.stButton > button[kind="primary"],
     div.stFormSubmitButton > button[kind="primary"],
-    div.stButton > button[kind="primary"] {
-        background: #2458d3;
-        border: 1px solid #2458d3;
+    div[data-testid="stDownloadButton"] > button[kind="primary"] {
+        background: var(--blue);
+        border: 1px solid var(--blue);
+        color: #FFFFFF;
+    }
+    div.stButton > button[kind="primary"]:hover,
+    div.stFormSubmitButton > button[kind="primary"]:hover {
+        background: #1D4ED8;
+        border-color: #1D4ED8;
     }
     div[data-testid="stForm"] {
-        background: white;
-        border: 1px solid #e5eaf2;
-        border-radius: 15px;
-        padding: 20px 22px;
+        background: #FFFFFF;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        padding: 21px 22px;
     }
     [data-testid="stMetric"] {
-        background: white;
-        border: 1px solid #e5eaf2;
-        border-radius: 13px;
-        padding: 15px;
+        background: #FFFFFF;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 14px;
     }
-    .footer {
-        color: #8995a7;
-        font-size: 11px;
-        text-align: center;
-        padding: 25px 0 10px 0;
+    [data-testid="stDataFrame"] {
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        overflow: hidden;
     }
     .stProgress > div > div > div > div {
-        background: #2458d3;
+        background: var(--blue);
+    }
+    div[data-baseweb="select"] > div,
+    div[data-baseweb="input"] > div {
+        border-color: #CBD5E1;
+        border-radius: 7px;
+    }
+    .footer {
+        color: #94A3B8;
+        font-size: 10px;
+        text-align: center;
+        padding: 28px 0 12px;
+        border-top: 1px solid var(--border);
+        margin-top: 28px;
     }
 </style>
 """, unsafe_allow_html=True)
