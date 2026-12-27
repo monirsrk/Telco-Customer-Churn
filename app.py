@@ -208,6 +208,77 @@ st.markdown("""
         border-color: #DCE4EE;
         border-radius: 8px;
     }
+    /* Explicitly set readable colors for Streamlit widgets.
+       This prevents a dark Streamlit theme from making labels pale
+       and select boxes nearly black. */
+    [data-testid="stWidgetLabel"],
+    [data-testid="stWidgetLabel"] p,
+    [data-testid="stWidgetLabel"] label,
+    .stSelectbox label,
+    .stSlider label,
+    .stNumberInput label,
+    .stTextInput label,
+    .stFileUploader label,
+    [data-testid="stMarkdownContainer"] p {
+        color: #34445D !important;
+    }
+    [data-testid="stWidgetLabel"] p {
+        font-size: 13px !important;
+        font-weight: 600 !important;
+    }
+    div[data-baseweb="select"] > div {
+        background-color: #FFFFFF !important;
+        border: 1px solid #D6DFEA !important;
+        border-radius: 8px !important;
+        min-height: 42px !important;
+        box-shadow: none !important;
+    }
+    div[data-baseweb="select"] span,
+    div[data-baseweb="select"] input,
+    div[data-baseweb="select"] svg {
+        color: #26334A !important;
+        fill: #64748B !important;
+        -webkit-text-fill-color: #26334A !important;
+    }
+    div[data-baseweb="input"] > div,
+    div[data-baseweb="textarea"] > div {
+        background-color: #FFFFFF !important;
+        border: 1px solid #D6DFEA !important;
+        border-radius: 8px !important;
+        box-shadow: none !important;
+    }
+    div[data-baseweb="input"] input,
+    div[data-baseweb="textarea"] textarea {
+        color: #26334A !important;
+        background-color: #FFFFFF !important;
+        -webkit-text-fill-color: #26334A !important;
+    }
+    [data-baseweb="popover"] [role="listbox"],
+    [data-baseweb="popover"] ul {
+        background: #FFFFFF !important;
+    }
+    [data-baseweb="popover"] [role="option"] {
+        color: #26334A !important;
+        background: #FFFFFF !important;
+    }
+    [data-baseweb="popover"] [role="option"]:hover {
+        background: #EEF5FF !important;
+    }
+    [data-testid="stSlider"] [data-testid="stTickBar"] {
+        color: #64748B !important;
+    }
+    [data-testid="stSlider"] [data-testid="stMarkdownContainer"] p {
+        color: #34445D !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] label {
+        color: #34445D !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stRadio"] label p {
+        color: #34445D !important;
+    }
+    input, textarea, select, button {
+        accent-color: #3978E8;
+    }
     .footer {
         color: #9AA5B4;
         font-size: 10px;
