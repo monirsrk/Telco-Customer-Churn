@@ -21,50 +21,46 @@ st.markdown("""
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
     :root {
-        --navy: #14213D;
-        --navy-2: #1E3153;
-        --blue: #2563EB;
-        --blue-soft: #EFF6FF;
-        --text: #172033;
-        --muted: #64748B;
-        --border: #E2E8F0;
-        --surface: #FFFFFF;
-        --canvas: #F7F9FC;
+        --ink: #26334A;
+        --muted: #718096;
+        --line: #E8EDF3;
+        --paper: #FFFFFF;
+        --page: #F8FAFD;
+        --blue: #3978E8;
+        --teal: #16A6A1;
+        --purple: #8967D8;
+        --orange: #E99A42;
     }
 
     html, body, [class*="css"] {
         font-family: 'Inter', sans-serif;
-        color: var(--text);
+        color: var(--ink);
     }
-    .stApp {
-        background: var(--canvas);
-    }
-    [data-testid="stHeader"] {
-        background: rgba(247, 249, 252, .96);
-    }
+    .stApp { background: var(--page); }
+    [data-testid="stHeader"] { background: rgba(248,250,253,.96); }
+
+    /* Light, colorful navigation */
     [data-testid="stSidebar"] {
-        background: var(--navy);
-        border-right: 1px solid #263956;
+        background: #FFFFFF;
+        border-right: 1px solid var(--line);
     }
-    [data-testid="stSidebar"] * {
-        color: #E8EEF8;
-    }
+    [data-testid="stSidebar"] * { color: #34445D; }
     [data-testid="stSidebar"] .brand {
-        padding: 12px 5px 24px;
-        border-bottom: 1px solid #34445F;
-        margin-bottom: 22px;
+        padding: 12px 5px 22px;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 20px;
     }
     .brand-title {
+        color: #26334A;
         font-size: 21px;
         font-weight: 800;
-        letter-spacing: .7px;
-        color: #FFFFFF;
+        letter-spacing: .4px;
     }
     .brand-sub {
-        color: #AAB8CC !important;
+        color: #8794A8 !important;
         font-size: 10px;
-        letter-spacing: 1.15px;
-        margin-top: 5px;
+        letter-spacing: 1px;
+        margin-top: 4px;
     }
     [data-testid="stSidebar"] [data-testid="stRadio"] label {
         border-radius: 8px;
@@ -72,21 +68,23 @@ st.markdown("""
         font-size: 13px;
     }
     [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
-        background: #263956;
+        background: #F0F6FF;
+        color: #2867C7;
     }
+
     .eyebrow {
-        color: #64748B;
+        color: #7A8AA1;
         text-transform: uppercase;
-        letter-spacing: 1.35px;
+        letter-spacing: 1.2px;
         font-size: 10px;
         font-weight: 700;
         margin-bottom: 8px;
     }
     .page-title {
-        color: var(--navy);
+        color: #26334A;
         font-size: 29px;
         font-weight: 800;
-        letter-spacing: -.8px;
+        letter-spacing: -.7px;
         line-height: 1.2;
         margin-bottom: 7px;
     }
@@ -94,58 +92,57 @@ st.markdown("""
         color: var(--muted);
         font-size: 13px;
         line-height: 1.6;
-        margin-bottom: 25px;
+        margin-bottom: 24px;
     }
     .section-heading {
-        color: var(--navy);
+        color: #34445D;
         font-size: 16px;
         font-weight: 700;
         margin: 4px 0 5px;
     }
     .section-note {
-        color: #718096;
+        color: #8290A4;
         font-size: 12px;
         margin-bottom: 15px;
     }
+
     .metric-card, .panel, .risk-box {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 11px;
-        box-shadow: 0 1px 3px rgba(15, 23, 42, .035);
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(39, 58, 88, .035);
     }
     .metric-card {
         padding: 17px 18px;
-        min-height: 112px;
-        border-top: 3px solid #CBD5E1;
+        min-height: 110px;
+        border-top: 3px solid var(--accent, #3978E8);
     }
     .metric-label {
-        color: #64748B;
+        color: #7B899D;
         font-size: 10px;
         font-weight: 700;
-        letter-spacing: .65px;
+        letter-spacing: .6px;
         margin-bottom: 10px;
     }
     .metric-value {
-        color: var(--navy);
+        color: #26334A;
         font-size: 26px;
         font-weight: 800;
         line-height: 1.1;
     }
     .metric-help {
-        color: #8491A4;
+        color: #96A1B1;
         font-size: 10px;
         margin-top: 8px;
     }
-    .panel {
-        padding: 20px 21px;
-    }
+    .panel { padding: 20px 21px; }
     .risk-box {
         padding: 24px 18px;
         text-align: center;
-        border-top: 3px solid var(--blue);
+        border-top: 3px solid var(--teal);
     }
     .risk-number {
-        color: var(--navy);
+        color: #26334A;
         font-size: 46px;
         font-weight: 800;
         line-height: 1.2;
@@ -159,19 +156,19 @@ st.markdown("""
     .pill {
         display: inline-block;
         padding: 5px 11px;
-        border-radius: 5px;
+        border-radius: 20px;
         font-size: 10px;
         font-weight: 700;
-        letter-spacing: .55px;
+        letter-spacing: .4px;
         margin-top: 12px;
     }
-    .pill-high { background: #FEF2F2; color: #B42318; }
-    .pill-medium { background: #FFFAEB; color: #B54708; }
-    .pill-low { background: #ECFDF3; color: #027A48; }
+    .pill-high { background: #FDECEC; color: #C44545; }
+    .pill-medium { background: #FFF4DF; color: #B7791F; }
+    .pill-low { background: #E5F7F1; color: #218765; }
 
     div.stButton > button, div.stFormSubmitButton > button,
     div[data-testid="stDownloadButton"] > button {
-        border-radius: 7px;
+        border-radius: 8px;
         font-weight: 600;
         min-height: 41px;
         font-size: 13px;
@@ -185,40 +182,38 @@ st.markdown("""
     }
     div.stButton > button[kind="primary"]:hover,
     div.stFormSubmitButton > button[kind="primary"]:hover {
-        background: #1D4ED8;
-        border-color: #1D4ED8;
+        background: #2867D1;
+        border-color: #2867D1;
     }
     div[data-testid="stForm"] {
         background: #FFFFFF;
-        border: 1px solid var(--border);
-        border-radius: 11px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
         padding: 21px 22px;
     }
     [data-testid="stMetric"] {
         background: #FFFFFF;
-        border: 1px solid var(--border);
+        border: 1px solid var(--line);
         border-radius: 10px;
         padding: 14px;
     }
     [data-testid="stDataFrame"] {
-        border: 1px solid var(--border);
+        border: 1px solid var(--line);
         border-radius: 9px;
         overflow: hidden;
     }
-    .stProgress > div > div > div > div {
-        background: var(--blue);
-    }
+    .stProgress > div > div > div > div { background: var(--teal); }
     div[data-baseweb="select"] > div,
     div[data-baseweb="input"] > div {
-        border-color: #CBD5E1;
-        border-radius: 7px;
+        border-color: #DCE4EE;
+        border-radius: 8px;
     }
     .footer {
-        color: #94A3B8;
+        color: #9AA5B4;
         font-size: 10px;
         text-align: center;
-        padding: 28px 0 12px;
-        border-top: 1px solid var(--border);
+        padding: 26px 0 12px;
+        border-top: 1px solid var(--line);
         margin-top: 28px;
     }
 </style>
@@ -261,8 +256,9 @@ def page_header(eyebrow, title, subtitle):
     )
 
 def metric_card(label, value, help_text):
+    accent = {'PREDICTIONS THIS SESSION': '#3978E8', 'HIGH-RISK RECORDS': '#E99A42', 'AVERAGE RISK SCORE': '#8967D8', 'CHURN CLASSIFICATIONS': '#16A6A1', 'CUSTOMERS SCORED': '#3978E8', 'HIGH-RISK CUSTOMERS': '#E99A42', 'TOTAL SCORED': '#3978E8', 'AVERAGE PROBABILITY': '#8967D8', 'HIGH-RISK SHARE': '#E99A42'}.get(label, '#16A6A1')
     st.markdown(
-        f'<div class="metric-card">'
+        f'<div class="metric-card" style="--accent:{accent}">'
         f'<div class="metric-label">{label}</div>'
         f'<div class="metric-value">{value}</div>'
         f'<div class="metric-help">{help_text}</div>'
