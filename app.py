@@ -1,7 +1,9 @@
 import streamlit as st
 import pandas as pd
 import joblib
+import numpy as np
 from datetime import datetime
+from sklearn.metrics import (accuracy_score, precision_score, recall_score, f1_score, confusion_matrix, classification_report, roc_auc_score, roc_curve)
 
 # =========================================================
 # PAGE CONFIGURATION
@@ -174,6 +176,39 @@ def record_prediction(probability, source):
         "Prediction": "Churn" if probability >= 0.5 else "No Churn"
     })
 
+
+def normalize_churn_labels(series):
+    """Convert common Telco churn labels into binary values: No=0, Yes=1."""
+    mapping = {
+        "yes": 1, "no": 0,
+        "churn": 1, "no churn": 0,
+        "true": 1, "false": 0,
+        "1": 1, "0": 0,
+        "1.0": 1, "0.0": 0
+    }
+    normalized = series.astype(str).str.strip().str.lower().map(mapping)
+    if normalized.isna().any():
+        bad_values = series[normalized.isna()].dropna().astype(str).unique().tolist()
+        raise ValueError(
+            "Target column must contain Yes/No, Churn/No Churn, True/False, or 1/0. "
+            f"Unrecognized values: {bad_values[:8]}"
+        )
+    return normalized.astype(int)
+
+
+def positive_probability(estimator, features):
+    """Return probability for the positive churn class, not assuming column order."""
+    probabilities = estimator.predict_proba(features)
+    classes = list(getattr(estimator, "classes_", [0, 1]))
+    positive_index = None
+    for index, class_value in enumerate(classes):
+        if str(class_value).strip().lower() in {"yes", "1", "1.0", "true", "churn"}:
+            positive_index = index
+            break
+    if positive_index is None:
+        positive_index = 1 if probabilities.shape[1] > 1 else 0
+    return probabilities[:, positive_index]
+
 # =========================================================
 # SIDEBAR NAVIGATION
 # =========================================================
@@ -194,6 +229,7 @@ with st.sidebar:
             "Customer Prediction",
             "Batch Prediction",
             "Analytics",
+            "Model Evaluation",
             "Model Information"
         ],
         label_visibility="collapsed"
@@ -270,11 +306,20 @@ if page == "Dashboard":
 
     if total:
         st.write("")
+        chart_left, chart_right = st.columns(2)
+        with chart_left:
+            st.markdown("#### Customer risk distribution")
+            dashboard_risk = history["Risk"].value_counts().reindex(["Low", "Medium", "High"], fill_value=0)
+            st.bar_chart(dashboard_risk, color="#3978E8")
+        with chart_right:
+            st.markdown("#### Prediction classification")
+            dashboard_classes = history["Prediction"].value_counts().reindex(["No Churn", "Churn"], fill_value=0)
+            st.bar_chart(dashboard_classes, color="#16A6A1")
         st.markdown("#### Recent prediction activity")
         st.dataframe(history.tail(8).iloc[::-1], use_container_width=True, hide_index=True)
     else:
         st.write("")
-        st.caption("No predictions have been made in this session yet.")
+        st.info("Your dashboard charts will populate automatically after you run individual or batch predictions.")
 
 # =========================================================
 # INDIVIDUAL CUSTOMER PREDICTION
@@ -379,7 +424,7 @@ elif page == "Customer Prediction":
             })
 
             try:
-                probability = float(model.predict_proba(customer)[0][1])
+                probability = float(positive_probability(model, customer)[0])
                 prediction = int(probability >= 0.5)
                 risk, risk_class = risk_category(probability)
                 record_prediction(probability, "Individual")
@@ -454,7 +499,7 @@ elif page == "Batch Prediction":
                     if st.button("Run batch prediction", type="primary", use_container_width=True):
                         try:
                             features = batch[FEATURE_COLUMNS].copy()
-                            probabilities = model.predict_proba(features)[:, 1]
+                            probabilities = positive_probability(model, features)
                             results = batch.copy()
                             results["Churn_Probability"] = probabilities
                             results["Churn_Prediction"] = ["Churn" if p >= 0.5 else "No Churn" for p in probabilities]
@@ -536,6 +581,142 @@ elif page == "Analytics":
         if st.button("Clear session history"):
             st.session_state.prediction_history = []
             st.rerun()
+
+# =========================================================
+# MODEL EVALUATION
+# =========================================================
+elif page == "Model Evaluation":
+    page_header(
+        "MODEL VALIDATION",
+        "Model Performance Evaluation",
+        "Evaluate the deployed model on a labelled holdout/test dataset. Metrics are calculated from your uploaded labels."
+    )
+
+    st.markdown('<div class="panel">', unsafe_allow_html=True)
+    st.markdown('<div class="section-heading">Upload labelled test dataset</div>', unsafe_allow_html=True)
+    st.write(
+        "Upload a test CSV containing the same 19 model input features plus the actual target column "
+        "(usually `Churn`). Do not use an unlabelled prediction-only CSV for model evaluation."
+    )
+    with st.expander("Required input features"):
+        st.code(", ".join(FEATURE_COLUMNS))
+    evaluation_file = st.file_uploader(
+        "Choose labelled test CSV",
+        type=["csv"],
+        key="evaluation_upload"
+    )
+    st.markdown('</div>', unsafe_allow_html=True)
+
+    if evaluation_file is not None:
+        try:
+            evaluation_data = pd.read_csv(evaluation_file)
+            target_candidates = [c for c in evaluation_data.columns if c.lower() in {"churn", "target", "label"}]
+            default_target = target_candidates[0] if target_candidates else evaluation_data.columns[-1]
+            target_column = st.selectbox(
+                "Select actual target column",
+                options=list(evaluation_data.columns),
+                index=list(evaluation_data.columns).index(default_target),
+                key="evaluation_target_column"
+            )
+
+            missing_features = [col for col in FEATURE_COLUMNS if col not in evaluation_data.columns]
+            if missing_features:
+                st.error("The evaluation CSV is missing required model features:")
+                st.write(", ".join(missing_features))
+            elif target_column in FEATURE_COLUMNS:
+                st.error("The target column cannot be one of the 19 model input features.")
+            elif evaluation_data.empty:
+                st.warning("The uploaded evaluation file contains no rows.")
+            else:
+                st.caption(f"{len(evaluation_data):,} labelled records loaded.")
+                st.dataframe(evaluation_data.head(6), use_container_width=True, hide_index=True)
+
+                if st.button("Calculate model evaluation metrics", type="primary", use_container_width=True):
+                    try:
+                        X_eval = evaluation_data[FEATURE_COLUMNS].copy()
+                        y_true = normalize_churn_labels(evaluation_data[target_column])
+                        y_pred_raw = model.predict(X_eval)
+                        y_pred = normalize_churn_labels(pd.Series(y_pred_raw))
+                        y_probability = positive_probability(model, X_eval)
+
+                        accuracy = accuracy_score(y_true, y_pred)
+                        precision = precision_score(y_true, y_pred, zero_division=0)
+                        recall = recall_score(y_true, y_pred, zero_division=0)
+                        f1 = f1_score(y_true, y_pred, zero_division=0)
+                        cm = confusion_matrix(y_true, y_pred, labels=[0, 1])
+
+                        st.write("")
+                        st.markdown("### Evaluation summary")
+                        k1, k2, k3, k4 = st.columns(4)
+                        with k1:
+                            metric_card("ACCURACY", f"{accuracy:.1%}", "Correct predictions / all records")
+                        with k2:
+                            metric_card("PRECISION", f"{precision:.1%}", "Positive predictions that were correct")
+                        with k3:
+                            metric_card("RECALL", f"{recall:.1%}", "Actual churners correctly identified")
+                        with k4:
+                            metric_card("F1-SCORE", f"{f1:.1%}", "Harmonic mean of precision and recall")
+
+                        try:
+                            auc = roc_auc_score(y_true, y_probability)
+                            st.metric("ROC-AUC", f"{auc:.4f}")
+                        except Exception:
+                            auc = None
+                            st.info("ROC-AUC is unavailable for this test file. Check that both target classes are present.")
+
+                        st.markdown("### Confusion matrix")
+                        cm_df = pd.DataFrame(
+                            cm,
+                            index=["Actual: No Churn", "Actual: Churn"],
+                            columns=["Predicted: No Churn", "Predicted: Churn"]
+                        )
+                        st.dataframe(cm_df.style.background_gradient(cmap="Blues").format("{:.0f}"), use_container_width=True)
+
+                        cm_a, cm_b = st.columns(2)
+                        with cm_a:
+                            st.markdown("#### Correct vs incorrect predictions")
+                            correctness = pd.Series({
+                                "Correct": int((y_true == y_pred).sum()),
+                                "Incorrect": int((y_true != y_pred).sum())
+                            })
+                            st.bar_chart(correctness, color="#16A6A1")
+                        with cm_b:
+                            st.markdown("#### Classification report")
+                            report = classification_report(
+                                y_true, y_pred, labels=[0, 1],
+                                target_names=["No Churn", "Churn"],
+                                output_dict=True, zero_division=0
+                            )
+                            report_df = pd.DataFrame(report).transpose().round(3)
+                            st.dataframe(report_df, use_container_width=True)
+
+                        if auc is not None:
+                            fpr, tpr, _ = roc_curve(y_true, y_probability)
+                            roc_df = pd.DataFrame({"False Positive Rate": fpr, "True Positive Rate": tpr})
+                            st.markdown("#### ROC curve data")
+                            st.line_chart(
+                                roc_df.set_index("False Positive Rate"),
+                                y="True Positive Rate",
+                                color="#3978E8"
+                            )
+
+                        st.caption(
+                            "These metrics describe performance on the uploaded labelled dataset. "
+                            "Use a held-out test set that was not used for model training or tuning."
+                        )
+                        report_download = report_df.to_csv().encode("utf-8")
+                        st.download_button(
+                            "Download classification report",
+                            data=report_download,
+                            file_name="telco_model_classification_report.csv",
+                            mime="text/csv"
+                        )
+                    except Exception as exc:
+                        st.error("Evaluation could not be completed. Verify the target labels and feature data types.")
+                        st.exception(exc)
+        except Exception as exc:
+            st.error("Could not read the evaluation CSV.")
+            st.exception(exc)
 
 # =========================================================
 # MODEL INFORMATION
